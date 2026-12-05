@@ -7,7 +7,7 @@ public class HumanQueueView : MonoBehaviour {
     [Header("Positions")]
     [SerializeField] private Transform spawnPosition;
     [SerializeField] private Transform firstHumanPosition;
-    [SerializeField] private Transform spacing;
+    [SerializeField] private Vector3 spacing;
     [SerializeField] private bool isBig;
 
     TimeManagement.RandomizedAction new_action;
@@ -46,7 +46,7 @@ public class HumanQueueView : MonoBehaviour {
         int index = 0;
 
         foreach (HumanQueue.DataAndObject human in humanQueue.Humans) {
-            Vector3 targetPosition = firstHumanPosition.position + spacing.position * index;
+            Vector3 targetPosition = firstHumanPosition.position + spacing * index;
 
             human._gameObject.MoveTo(targetPosition);
 

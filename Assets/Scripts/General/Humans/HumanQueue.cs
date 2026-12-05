@@ -79,10 +79,10 @@ public class HumanQueue : ScriptableObject {
         return false;
     }
 
-    private Human GenerateObjectFromData(HumanData data, Transform firstHumanPosition, Transform spacing, bool isBig, int index) {
+    private Human GenerateObjectFromData(HumanData data, Transform firstHumanPosition, Vector3 spacing, bool isBig, int index) {
         Human spawnedHuman = Instantiate(
             isBig ? human_prefab_big : human_prefab,
-            firstHumanPosition.position + spacing.position * index,
+            firstHumanPosition.position + spacing * index,
             Quaternion.identity
         );
 
@@ -92,7 +92,7 @@ public class HumanQueue : ScriptableObject {
         return spawnedHuman;
     }
 
-    public void StartNewScene(Transform firstHumanPosition, Transform spacing, bool isBig) {
+    public void StartNewScene(Transform firstHumanPosition, Vector3 spacing, bool isBig) {
         int index = 0;
         foreach (DataAndObject human in humans) {
             human._gameObject = GenerateObjectFromData(human._data, firstHumanPosition, spacing, isBig, index);
