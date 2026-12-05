@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TentData
   _upgrade_price: 0
   _level: 3
-  _sprite: {fileID: 21300000, guid: 83659d2f73f21e24cb24e05cf1e92a0f, type: 3}
+  _sprite: {fileID: -7584944766482171242, guid: c9eebfbd42a936f4681c64b211de2a55, type: 3}
   _nextLevel: {fileID: 0}

@@ -26,7 +26,7 @@ public class HumanQueueView : MonoBehaviour {
     }
 
     public void SpawnRandomHuman() {
-        if (humanQueue.humans.Count >= 10) {
+        if (humanQueue.humans.Count >= 6) {
             // Debug.Log("Osiągniętą maksymalną długość kolejki");
             return;
         }
