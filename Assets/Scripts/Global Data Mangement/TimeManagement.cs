@@ -5,8 +5,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using Random = UnityEngine.Random;
 
-public class TimeManagement : MonoBehaviour
-{
+public class TimeManagement : MonoBehaviour {
     public static TimeManagement Instance { get; private set; }
 
     [Header("Game Time")]
@@ -41,7 +40,7 @@ public class TimeManagement : MonoBehaviour
 
         if (time_counting_coroutine != null)
             StopCoroutine(time_counting_coroutine);
-            
+
         GameData.currentDay += 1;
         GameData.time = 0;
 
@@ -69,7 +68,7 @@ public class TimeManagement : MonoBehaviour
         on_day_ended?.Invoke();
     }
 
-    public static void SetCurrentDay(int day){
+    public static void SetCurrentDay(int day) {
         GameData.currentDay = day;
     }
 
@@ -88,7 +87,7 @@ public class TimeManagement : MonoBehaviour
 
         [HideInInspector] public int chosen_randomized_duration;
 
-        public int PickRandomizedTime(){
+        public int PickRandomizedTime() {
             chosen_randomized_duration = Random.Range(random_action_min, random_action_max) * timeJump;
             return chosen_randomized_duration;
         }

@@ -16,7 +16,7 @@ public class HumanData : ScriptableObject {
 }
 
 public enum Profession {
-    Knight, 
+    Knight,
     Peasant,
     Trader,
     Child,

@@ -28,6 +28,6 @@ public class Tent : MonoBehaviour {
         SpriteRenderer spriteRenderer = GetComponentInChildren<SpriteRenderer>();
         spriteRenderer.sprite = tentData._sprite;
 
-        Debug.Log("Zakupiony poziom: "+ tentData._level);
+        Debug.Log("Zakupiony poziom: " + tentData._level);
     }
 }

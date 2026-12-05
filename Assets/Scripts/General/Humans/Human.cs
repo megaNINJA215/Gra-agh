@@ -1,8 +1,7 @@
 using UnityEngine;
 using System.Collections;
 
-public class Human : MonoBehaviour
-{
+public class Human : MonoBehaviour {
     private HumanData humanData;
     public SpriteRenderer spriteRenderer;
     private Coroutine movementCoroutine;
@@ -32,8 +31,7 @@ public class Human : MonoBehaviour
         movementCoroutine = null;
     }
 
-    public void MoveTo(Vector3 targetPosition)
-    {
+    public void MoveTo(Vector3 targetPosition) {
         if (movementCoroutine != null && currentTarget == targetPosition) {
             return;
         }

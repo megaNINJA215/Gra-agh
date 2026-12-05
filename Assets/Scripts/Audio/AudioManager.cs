@@ -4,8 +4,7 @@ using UnityEngine;
 using UnityEngine.UIElements;
 using Random = UnityEngine.Random;
 
-public class AudioManager : MonoBehaviour
-{
+public class AudioManager : MonoBehaviour {
     public static AudioManager Instance { get; private set; }
 
     [Header("Audio Sources Settings")]
@@ -23,7 +22,7 @@ public class AudioManager : MonoBehaviour
 
     private int last_used_main_source;
     private int last_used_position_source;
-    
+
     const float ZOffset = 0;
 
     [SerializeField] private AudioSource ui_source_instance;
@@ -106,7 +105,7 @@ public class AudioManager : MonoBehaviour
 
         int index = Random.Range(0, data.sound_effects.Length);
 
-        if(data.settings.prevent_repeating && data.sound_effects.Length > 1) {
+        if (data.settings.prevent_repeating && data.sound_effects.Length > 1) {
             while (data.sound_effects[index] == data.previous_clip) {
                 index = Random.Range(0, data.sound_effects.Length);
             }
@@ -134,8 +133,7 @@ public class AudioManager : MonoBehaviour
             _source.maxDistance = data.settings.max_distance;
             _source.spatialBlend = 1f;
             _source.spread = 180f;
-        }
-        else {
+        } else {
             _source.spatialBlend = 0f;
             _source.spread = 0f;
         }
@@ -143,8 +141,7 @@ public class AudioManager : MonoBehaviour
         if (data.settings.loop) {
             _source.clip = data.sound_effects[index];
             _source.Play();
-        }
-        else
+        } else
             _source.PlayOneShot(data.sound_effects[index]);
 
         return _source;
@@ -207,7 +204,7 @@ public class AudioManager : MonoBehaviour
             _source.spread = 180f;
         }
 
-        if(data.force_2d)
+        if (data.force_2d)
             _source.spatialBlend = 0f;
     }
 
@@ -245,7 +242,7 @@ public class AudioManager : MonoBehaviour
     /// <param name="position"></param>
     public AudioSource Play_Sound_By_AudioData_At_Position(AudioData_SO data, Vector3 position) {
         if (data == null) {
-            if(Application.isEditor) 
+            if (Application.isEditor)
                 Debug.LogError("No Audio Datapack Included");
 
             return null;
@@ -334,8 +331,7 @@ public class AudioManager : MonoBehaviour
             created_source.maxDistance = data.settings.max_distance;
             created_source.spatialBlend = 1f;
             created_source.spread = 180f;
-        }
-        else if (data.force_2d) {
+        } else if (data.force_2d) {
             created_source.spatialBlend = 0f;
         }
 
@@ -344,8 +340,7 @@ public class AudioManager : MonoBehaviour
         if (!disable_at_the_start) {
             created_source.playOnAwake = true;
             created_source.Play();
-        }
-        else
+        } else
             created_source.Stop();
 
         return created_source;
@@ -389,7 +384,7 @@ public class AudioManager : MonoBehaviour
         float time_elapsed = 0f;
         float start_vlm = _src.volume;
 
-        while(_src.volume > 0f) {
+        while (_src.volume > 0f) {
             _src.volume = Mathf.Lerp(start_vlm, -0.05f, time_elapsed / time);
             time_elapsed += Time.deltaTime;
             yield return null;

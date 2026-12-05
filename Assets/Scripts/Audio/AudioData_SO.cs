@@ -2,8 +2,7 @@ using UnityEngine;
 using UnityEngine.Audio;
 
 [CreateAssetMenu(fileName = "New Audio Datapack", menuName = "Audio/Audio Datapack")]
-public class AudioData_SO : ScriptableObject 
-{
+public class AudioData_SO : ScriptableObject {
     [System.Serializable]
     public class AdvancedSettings {
         public bool use_3d = true;

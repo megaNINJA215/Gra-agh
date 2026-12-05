@@ -2,8 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using System;
 
-public class EntryStand : MonoBehaviour
-{
+public class EntryStand : MonoBehaviour {
     [SerializeField] private Collider2D my_collider;
 
     public void EnterEntryStand() {

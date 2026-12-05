@@ -2,8 +2,7 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.InputSystem;
 
-public class MousePressEvent : MonoBehaviour
-{
+public class MousePressEvent : MonoBehaviour {
     [SerializeField] private UnityEvent LeftClickPressed;
     [SerializeField] private UnityEvent RightClickPressed;
     [SerializeField] private Collider2D my_collider;

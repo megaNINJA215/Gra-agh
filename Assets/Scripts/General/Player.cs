@@ -10,7 +10,7 @@ public class Player : MonoBehaviour {
     [SerializeField] private float acceleration = 32f;
     [SerializeField] private float deceleration = 24f;
 
-    void Start(){
+    void Start() {
         rb = GetComponent<Rigidbody2D>();
     }
 

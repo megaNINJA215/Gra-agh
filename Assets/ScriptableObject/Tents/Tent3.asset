@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ecb2f46aada699b43bc8b14b5eb4451e, type: 3}
+  m_Name: Tent3
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradeableObjectData
+  buy_price: 1100
+  description: Namiot poziomu 3
+  sprite: {fileID: 21300000, guid: c9eebfbd42a936f4681c64b211de2a55, type: 3}
+  nextUpgrades:
+  - {fileID: 11400000, guid: 0c4066c9770df424fb798ea821cc63fe, type: 2}

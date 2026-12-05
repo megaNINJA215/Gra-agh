@@ -41,7 +41,7 @@ public class HumanQueueView : MonoBehaviour {
             UpdateQueue();
         }
     }
-    
+
     private void UpdateQueue() {
         int index = 0;
 
@@ -53,5 +53,5 @@ public class HumanQueueView : MonoBehaviour {
             index++;
         }
     }
-    
+
 }

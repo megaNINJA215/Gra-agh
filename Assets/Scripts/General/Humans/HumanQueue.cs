@@ -4,10 +4,10 @@ using System.Collections.Generic;
 [CreateAssetMenu(fileName = "HumanQueue", menuName = "GameData/Human Queue")]
 public class HumanQueue : ScriptableObject {
 
-  public Sprite knight;
-  public Sprite child;
-  public Sprite peasant;
-  public Sprite trader;
+    public Sprite knight;
+    public Sprite child;
+    public Sprite peasant;
+    public Sprite trader;
 
     public class DataAndObject {
         public HumanData _data;
@@ -33,9 +33,9 @@ public class HumanQueue : ScriptableObject {
 
         HumanData humanData = CreateInstance<HumanData>();
 
-        float[] professionChances = { 0.5f, 0.3f, 0.15f, 0.05f }; 
+        float[] professionChances = { 0.5f, 0.3f, 0.15f, 0.05f };
         float[] lootQualityChances = { 0.5f, 0.3f, 0.13f, 0.06f, 0.01f };
-        
+
         humanData._name = "Human " + Random.Range(1, 100);
 
         humanData._profession = (Profession)WeightedRandom.GetRandom(professionChances);
@@ -104,13 +104,13 @@ public class HumanQueue : ScriptableObject {
 public static class WeightedRandom {
     public static int GetRandom(float[] chances) {
         float random = Random.Range(0f, 1f);
-        
+
         for (int i = 0; i < chances.Length; i++) {
             random -= chances[i];
             if (random < 0f)
                 return i;
         }
-        
+
         return chances.Length - 1;
     }
 }

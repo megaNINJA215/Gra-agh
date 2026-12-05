@@ -1,8 +1,7 @@
 using UnityEngine;
 using TMPro;
 
-public class GameManager : MonoBehaviour
-{
+public class GameManager : MonoBehaviour {
     public static GameManager Instance { get; private set; }
 
     [Header("Human Queue")]
@@ -13,8 +12,8 @@ public class GameManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI godzina;
     [SerializeField] private GameObject endOfDayUI;
 
-    void Awake(){
-        if(Instance == null){
+    void Awake() {
+        if (Instance == null) {
             Instance = this;
         }
     }

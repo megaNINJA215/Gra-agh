@@ -3,7 +3,7 @@ using UnityEngine;
 public class Gate : MonoBehaviour {
 
     private bool usedToday = false;
-    
+
     private void OnEnable() {
         TimeManagement.on_day_started += ResetGateUsage;
     }
@@ -21,7 +21,7 @@ public class Gate : MonoBehaviour {
             return;
         }
 
-        int randomMoney = Random.Range(50,201);
+        int randomMoney = Random.Range(50, 201);
 
         GameManager.Instance.AddMoney(randomMoney);
         Debug.Log("zarobiono:" + randomMoney);

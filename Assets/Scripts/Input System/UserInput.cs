@@ -2,8 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(PlayerInput))]
-public class UserInput : MonoBehaviour
-{
+public class UserInput : MonoBehaviour {
     public static UserInput Instance { get; private set; }
 
     public static PlayerInput _player_input { get; private set; }
@@ -45,7 +44,7 @@ public class UserInput : MonoBehaviour
         InputSystem.onDeviceChange += OnDeviceChange;
     }
 
-    private void OnDeviceChange(InputDevice device, InputDeviceChange change) {}
+    private void OnDeviceChange(InputDevice device, InputDeviceChange change) { }
 
     private void Rebind() {
         Movement = _player_input.actions["Movement"];
@@ -75,24 +74,24 @@ public class UserInput : MonoBehaviour
     }
 
     // private void Update() {
-        //foreach (var device in InputSystem.devices){
-        //    Debug.Log("---------------------------------------------------------------------");
-        //    Debug.Log(device.device);
-        //    Debug.Log(device.name);
-        //}
+    //foreach (var device in InputSystem.devices){
+    //    Debug.Log("---------------------------------------------------------------------");
+    //    Debug.Log(device.device);
+    //    Debug.Log(device.name);
+    //}
 
-        //if (UsesKeyboard())
-        //    _player_input.uiInputModule.deselectOnBackgroundClick = true;
-        //else if (UsesGamepad())
-        //    _player_input.uiInputModule.deselectOnBackgroundClick = false;
+    //if (UsesKeyboard())
+    //    _player_input.uiInputModule.deselectOnBackgroundClick = true;
+    //else if (UsesGamepad())
+    //    _player_input.uiInputModule.deselectOnBackgroundClick = false;
 
-        // if (!current_control_sheme.Equals(_player_input.currentControlScheme)) {
-        //     current_control_sheme = _player_input.currentControlScheme;
-        //     on_controls_changed?.Invoke();
-        // }
+    // if (!current_control_sheme.Equals(_player_input.currentControlScheme)) {
+    //     current_control_sheme = _player_input.currentControlScheme;
+    //     on_controls_changed?.Invoke();
+    // }
     // }
 
-    public void ChangeCurrentActionMap(string action_map){
+    public void ChangeCurrentActionMap(string action_map) {
         _player_input.SwitchCurrentActionMap(action_map);
     }
 }
