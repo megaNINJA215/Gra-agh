@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class HumanQueueView : MonoBehaviour {
@@ -6,9 +7,14 @@ public class HumanQueueView : MonoBehaviour {
 
     [Header("Positions")]
     [SerializeField] private Transform spawnPosition;
+    [SerializeField] private Transform acceptedPosition;
+    [SerializeField] private Transform deniedPosition;
     [SerializeField] private Transform firstHumanPosition;
     [SerializeField] private Transform spacing;
     [SerializeField] private bool isBig;
+
+    [Header("UI")]
+    [SerializeField] private GameObject human_info_UI;
 
     TimeManagement.RandomizedAction new_action;
 
@@ -19,6 +25,10 @@ public class HumanQueueView : MonoBehaviour {
         TimeManagement.Instance.randomized_actions.Add(new_action);
 
         humanQueue.StartNewScene(firstHumanPosition, spacing, isBig);
+        if (human_info_UI != null) {
+            humanQueue.human_info_UI = human_info_UI;
+            human_info_UI.SetActive(humanQueue.humans.Count != 0);
+        }
     }
 
     private void OnDestroy() {
@@ -27,21 +37,31 @@ public class HumanQueueView : MonoBehaviour {
 
     public void SpawnRandomHuman() {
         if (humanQueue.humans.Count >= 10) {
-            // Debug.Log("Osiągniętą maksymalną długość kolejki");
             return;
         }
-        Debug.Log("resp");
 
         humanQueue.SpawnRandomHuman(spawnPosition.position, isBig);
         UpdateQueue();
     }
 
     public void RemoveFirstHuman() {
-        if (humanQueue.RemoveFirstHuman()) {
+        if (humanQueue.RemoveFirstHuman(null)) {
             UpdateQueue();
         }
     }
-    
+
+    public void denyFirstHuman() {
+        if (humanQueue.RemoveFirstHuman(deniedPosition.position)) {
+            UpdateQueue();
+        }
+    }
+
+    public void acceptFirstHuman() {
+        if (humanQueue.RemoveFirstHuman(acceptedPosition.position)) {
+            UpdateQueue();
+        }
+    }
+
     private void UpdateQueue() {
         int index = 0;
 
@@ -53,5 +73,4 @@ public class HumanQueueView : MonoBehaviour {
             index++;
         }
     }
-    
 }

@@ -1,12 +1,13 @@
 using UnityEngine;
 using System.Collections;
+using System;
 
-public class Human : MonoBehaviour
-{
+public class Human : MonoBehaviour {
     private HumanData humanData;
     public SpriteRenderer spriteRenderer;
     private Coroutine movementCoroutine;
     private Vector3 currentTarget;
+    public Action<bool> isMovingAction;
 
     private void Awake() {
         spriteRenderer = GetComponentInChildren<SpriteRenderer>();
@@ -20,6 +21,8 @@ public class Human : MonoBehaviour
     private IEnumerator MoveCoroutine(Vector3 targetPosition) {
         float duration = Vector2.Distance(transform.position, targetPosition) / humanData.movement_speed;
 
+        isMovingAction?.Invoke(true);
+
         while (duration > 0f) {
             duration = Vector2.Distance(transform.position, targetPosition) / humanData.movement_speed;
 
@@ -28,13 +31,14 @@ public class Human : MonoBehaviour
             yield return null;
         }
 
+        isMovingAction?.Invoke(false);
+
         transform.position = targetPosition;
         movementCoroutine = null;
     }
 
-    public void MoveTo(Vector3 targetPosition)
-    {
-        if (movementCoroutine != null && currentTarget == targetPosition) {
+    public void MoveTo(Vector3 targetPosition) {
+        if (movementCoroutine != null && (currentTarget - targetPosition).sqrMagnitude < 0.01f) {
             return;
         }
 
