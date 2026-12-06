@@ -25,7 +25,7 @@ public class MousePressEvent : MonoBehaviour {
         int amount_hit = Physics.RaycastNonAlloc(Camera.main.ScreenPointToRay(UserInput.Instance.MousePosition.ReadValue<Vector2>()), hit_result, raycast_distance);
 
         if (amount_hit > 0 && hit_result[0].collider == reference_object) {
-            Debug.Log("Pressed " + hit_result[0].transform.gameObject.name);
+            // Debug.Log("Pressed " + hit_result[0].transform.gameObject.name);
             LeftClickPressed?.Invoke();
         }
     }
@@ -37,7 +37,7 @@ public class MousePressEvent : MonoBehaviour {
         int amount_hit = Physics.RaycastNonAlloc(Camera.main.ScreenPointToRay(UserInput.Instance.MousePosition.ReadValue<Vector2>()), hit_result, raycast_distance);
 
         if (amount_hit > 0 && hit_result[0].collider == reference_object) {
-            Debug.Log("Pressed " + hit_result[0].transform.gameObject.name);
+            // Debug.Log("Pressed " + hit_result[0].transform.gameObject.name);
             RightClickPressed?.Invoke();
         }
     }

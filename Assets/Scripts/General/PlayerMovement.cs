@@ -1,8 +1,6 @@
 using UnityEngine;
-using System;
 
-public class PlayerMovement : MonoBehaviour 
-{
+public class PlayerMovement : MonoBehaviour {
     [SerializeField] private Rigidbody rb;
     private Vector2 direction;
     private Vector3 currentVelocity = Vector3.zero;
@@ -23,16 +21,26 @@ public class PlayerMovement : MonoBehaviour
             ? acceleration
             : deceleration;
 
-        
         currentVelocity = Vector3.MoveTowards(
             currentVelocity,
             targetVelocity,
             speedChange * Time.fixedDeltaTime
         );
 
+        if (Physics.SphereCast(
+            transform.position,
+            0.25f,
+            currentVelocity,
+            out RaycastHit hit,
+            0.05f,
+            Physics.DefaultRaycastLayers,
+            QueryTriggerInteraction.Ignore)) {
+            currentVelocity = Vector3.ProjectOnPlane(
+                currentVelocity,
+                hit.normal
+            );
+        }
 
-        rb.MovePosition(
-            rb.position += new Vector3(currentVelocity.x * Time.fixedDeltaTime, 0f, currentVelocity.z * Time.fixedDeltaTime)
-        );
+        rb.AddForce(currentVelocity - rb.linearVelocity, ForceMode.VelocityChange);
     }
 }

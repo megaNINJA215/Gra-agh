@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeableObjectData
   buy_price: 50
   description: Puste pole
-  sprite: {fileID: 21300000, guid: accf5f09de41eaf478fc0060ce1f4c20, type: 3}
+  sprite: {fileID: 21300000, guid: ad81b1a40bd417b969455f55bb4d9d89, type: 3}
   nextUpgrades:
   - {fileID: 11400000, guid: 22201652a0b072845a25e006da09ffb5, type: 2}
